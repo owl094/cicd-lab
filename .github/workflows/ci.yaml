@@ -20,3 +20,9 @@ jobs:
           node-version: 24
       - name: 테스트
         run: node --test
+      - name: 값 확인
+        run: |
+          echo "값: ${{ secrets.LAB_NO }}"
+
+      
+
