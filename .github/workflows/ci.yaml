@@ -23,7 +23,3 @@ jobs:
       - name: 값 확인
         run: |
           echo "값: ${{ vars.LAB_NO }}"
-        
-
-      
-
