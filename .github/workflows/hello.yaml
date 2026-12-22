@@ -1,47 +1,47 @@
-name: Hello Workflow
+# name: Hello Workflow
 
-on:
-  # Only push to main branch is allowed
-  push:
-    branches:
-      - main
-  # Manually trigger the workflow
-  workflow_dispatch:
+# on:
+#   # Only push to main branch is allowed
+#   push:
+#     branches:
+#       - main
+#   # Manually trigger the workflow
+#   workflow_dispatch:
 
-permissions:
-  contents: read
+# permissions:
+#   contents: read
 
-jobs:
-  greet:
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Print greeting
-        run: echo "Hello from GitHub Actions!"
-  # Checkout code
-  checkout:
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7.0.1
-      - name: List files
-        run: |
-          echo "Listing files..."
-          ls -la
-  check:
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v7.0.1
-      # - name: Simulate build failure
-      #   run: |
-      #     echo "Simulating build failure..."
-      #     exit 1
-      - name: Simulate build success
-        run: echo "Simulating build success..."
-  report:
-    # report job depends on check job
-    needs: check
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Print summary of the build
-        run: echo "All checks have completed successfully!"
+# jobs:
+#   greet:
+#     runs-on: ubuntu-24.04
+#     steps:
+#       - name: Print greeting
+#         run: echo "Hello from GitHub Actions!"
+#   # Checkout code
+#   checkout:
+#     runs-on: ubuntu-24.04
+#     steps:
+#       - name: Checkout code
+#         uses: actions/checkout@v7.0.1
+#       - name: List files
+#         run: |
+#           echo "Listing files..."
+#           ls -la
+#   check:
+#     runs-on: ubuntu-24.04
+#     steps:
+#       - name: Checkout Repository
+#         uses: actions/checkout@v7.0.1
+#       # - name: Simulate build failure
+#       #   run: |
+#       #     echo "Simulating build failure..."
+#       #     exit 1
+#       - name: Simulate build success
+#         run: echo "Simulating build success..."
+#   report:
+#     # report job depends on check job
+#     needs: check
+#     runs-on: ubuntu-24.04
+#     steps:
+#       - name: Print summary of the build
+#         run: echo "All checks have completed successfully!"
